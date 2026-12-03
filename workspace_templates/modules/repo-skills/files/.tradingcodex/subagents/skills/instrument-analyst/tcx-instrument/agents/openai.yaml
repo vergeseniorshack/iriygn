@@ -1,0 +1,7 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+interface:
+  display_name: "TCX Instrument"
+  short_description: "Review instrument mechanics and support boundaries"
+  default_prompt: "Use $tcx-instrument to review instrument mechanics, source gaps, and support boundaries."
+policy:
+  allow_implicit_invocation: false

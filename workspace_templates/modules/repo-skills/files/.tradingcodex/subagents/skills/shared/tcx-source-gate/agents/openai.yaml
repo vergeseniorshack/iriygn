@@ -1,0 +1,7 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+interface:
+  display_name: "TCX Data Sources"
+  short_description: "Route and preserve research sources"
+  default_prompt: "Use $tcx-source-gate to route external research data and retain provenance."
+policy:
+  allow_implicit_invocation: false

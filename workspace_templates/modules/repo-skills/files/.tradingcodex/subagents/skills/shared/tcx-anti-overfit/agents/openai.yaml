@@ -1,0 +1,7 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+interface:
+  display_name: "TCX Anti-Overfit"
+  short_description: "Backtest and signal validation against overfit risk"
+  default_prompt: "Use $tcx-anti-overfit to review signal quality."
+policy:
+  allow_implicit_invocation: true

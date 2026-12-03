@@ -1,0 +1,7 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+interface:
+  display_name: "TCX Macro"
+  short_description: "Analyze macro and cross-asset transmission"
+  default_prompt: "Use $tcx-macro to produce a macro or cross-asset read-through for an investment workflow."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+interface:
+  display_name: "TCX Fundamental"
+  short_description: "Produce fundamental analysis artifacts"
+  default_prompt: "Use $tcx-fundamental to produce a fundamental analysis artifact for the assigned workflow."
+policy:
+  allow_implicit_invocation: false

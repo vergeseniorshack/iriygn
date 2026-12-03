@@ -1,0 +1,7 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+interface:
+  display_name: "TCX Investor Context"
+  short_description: "Manage workspace investor context"
+  default_prompt: "Use $tcx-investor-context to interview me and manage investor context for this workspace."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,100 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from tradingcodex_cli.commands.utils import _option_value, print_json
+from tradingcodex_service.application.runtime import (
+    DEFAULT_BASE_CURRENCY,
+    DEFAULT_STRATEGY_ID,
+    active_profile_for_workspace,
+    ensure_workspace_manifest,
+    normalize_active_profile,
+    read_workspace_profiles,
+    save_active_profile_for_workspace,
+    set_active_profile_for_workspace,
+    write_workspace_profiles,
+)
+from tradingcodex_service.application.common import sanitize_id
+
+
+def profile(root: Path, argv: list[str]) -> None:
+    sub = argv[0] if argv else "status"
+    args = argv[1:]
+    if sub == "status":
+        manifest = ensure_workspace_manifest(root)
+        print_json({
+            "status": "ok",
+            "workspace_id": manifest["workspace_id"],
+            "active_profile": manifest["active_profile"],
+            "execution_mode": manifest["execution_mode"],
+        })
+        return
+    if sub == "list":
+        active = active_profile_for_workspace(root)
+        print_json({
+            "active_profile_id": active["profile_id"],
+            "profiles": [
+                {**item, "active": item["profile_id"] == active["profile_id"]}
+                for item in _workspace_profiles(root)
+            ],
+        })
+        return
+    if sub == "create":
+        profile_id = args[0] if args else ""
+        if not profile_id:
+            raise ValueError("Usage: tcx profile create <profile-id>")
+        created = _profile_from_id(profile_id)
+        registry = read_workspace_profiles(root)
+        registry[created["profile_id"]] = created
+        write_workspace_profiles(root, registry)
+        print_json({"status": "created", "profile": created})
+        return
+    if sub == "select":
+        profile_id = args[0] if args else ""
+        if not profile_id:
+            raise ValueError("Usage: tcx profile select <profile-id>")
+        registry = read_workspace_profiles(root)
+        selected = registry.get(sanitize_id(profile_id))
+        if selected is None:
+            raise ValueError(f"unknown profile: {profile_id}. Run `tcx profile create {profile_id}` first.")
+        manifest = set_active_profile_for_workspace(root, selected)
+        print_json({"status": "selected", "workspace_id": manifest["workspace_id"], "active_profile": manifest["active_profile"]})
+        return
+    if sub == "update":
+        updated = _update_active_profile(root, args)
+        print_json({"status": "updated", "active_profile": updated})
+        return
+    raise ValueError("Usage: tcx profile status|list|create|select|update")
+
+
+def _profile_from_id(raw_id: str) -> dict[str, Any]:
+    profile_id = sanitize_id(raw_id)
+    return normalize_active_profile({
+        "profile_id": profile_id,
+        "portfolio_id": profile_id,
+        "account_id": f"local-{profile_id}",
+        "strategy_id": DEFAULT_STRATEGY_ID,
+        "base_currency": DEFAULT_BASE_CURRENCY,
+        "label": profile_id,
+    })
+
+
+def _workspace_profiles(root: Path) -> list[dict[str, Any]]:
+    profiles = read_workspace_profiles(root)
+    active = active_profile_for_workspace(root)
+    profiles[active["profile_id"]] = active
+    return [profiles[key] for key in sorted(profiles)]
+
+
+def _update_active_profile(root: Path, args: list[str]) -> dict[str, Any]:
+    if "--help" in args or not args:
+        raise ValueError("Usage: tcx profile update [--label text] [--base-currency code]")
+    active = active_profile_for_workspace(root)
+    if _option_value(args, "--label"):
+        active["label"] = str(_option_value(args, "--label"))
+    if _option_value(args, "--base-currency"):
+        active["base_currency"] = str(_option_value(args, "--base-currency"))
+    manifest = save_active_profile_for_workspace(root, active)
+    return manifest["active_profile"]

@@ -1,0 +1,7 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+interface:
+  display_name: "TCX Server"
+  short_description: "Operate TradingCodex server and safe connector status"
+  default_prompt: "Use $tcx-server to check TradingCodex server, Build readiness, update, MCP, or connector status."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+interface:
+  display_name: "TCX Order Submit"
+  short_description: "Submit one approved order from native Codex"
+  default_prompt: "$tcx-order-submit --ticket-id <ticket-id> --approval-receipt-id <approval-receipt-id>"
+policy:
+  allow_implicit_invocation: false

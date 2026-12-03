@@ -1,0 +1,7 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+interface:
+  display_name: "TCX Memory"
+  short_description: "Replay decisions and validate lessons"
+  default_prompt: "Use $tcx-memory to review a past decision, replay it with point-in-time evidence, and show what remains unvalidated."
+policy:
+  allow_implicit_invocation: false
